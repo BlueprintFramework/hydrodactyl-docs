@@ -11,7 +11,13 @@ import {
 } from 'react';
 import * as Primitive from '@radix-ui/react-tabs';
 import { mergeRefs } from '../lib/merge-refs';
-import { useEffectEvent } from 'fumadocs-core/utils/use-effect-event';
+
+/** Stable callback that always calls the latest `fn` (was fumadocs-core/utils/use-effect-event). */
+function useEffectEvent<F extends (...args: never[]) => unknown>(fn: F): F {
+  const ref = useRef(fn);
+  ref.current = fn;
+  return useRef(((...args: Parameters<F>) => ref.current(...args)) as F).current;
+}
 
 type ChangeListener = (v: string) => void;
 const listeners = new Map<string, ChangeListener[]>();

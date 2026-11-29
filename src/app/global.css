@@ -136,19 +136,29 @@ aside button:hover {
   background-color: rgba(255, 255, 255, 0.05) !important;
 }
 
-/* TOC active state */
-.fd-toc [data-active="true"] {
-  color: #52a9ff !important;
-  border-color: #52a9ff !important;
-}
-
-/* TOC links */
-.fd-toc a {
+/* TOC ("On this page", desktop + mobile popover) — clerk style */
+#nd-toc a,
+[data-toc-popover-content] a {
   color: #71717a !important;
 }
 
-.fd-toc a:hover {
+#nd-toc a:hover,
+[data-toc-popover-content] a:hover {
   color: #fafafa !important;
+}
+
+/* Undo the global active-box rule above: in the TOC, active = blue text only,
+   so the continuous indent line stays visible through active headings. */
+#nd-toc [data-active="true"],
+[data-toc-popover-content] [data-active="true"] {
+  color: #52a9ff !important;
+  background-color: transparent !important;
+}
+
+/* The connecting line ships at 10% foreground — too faint on #09090b */
+#nd-toc a > svg path,
+[data-toc-popover-content] a > svg path {
+  stroke: rgba(255, 255, 255, 0.3);
 }
 
 /* Header/banner in docs */

@@ -34,7 +34,7 @@ export default async function Page({ params }: PageParams) {
         owner: 'blueprintframework',
         repo: 'hydrodactyl-docs',
         sha: 'main',
-        path: `content/docs/${page.file.path}`,
+        path: `content/docs/${page.path}`,
       }}
       full={page.data.full}
     >
