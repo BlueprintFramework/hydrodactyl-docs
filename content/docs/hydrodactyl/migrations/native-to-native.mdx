@@ -1,9 +1,15 @@
 ---
 title: Native to Native Migration
-description: Guide for migrating from native Pterodactyl installation to native Hydrodactyl installation
+description: Guide for migrating from native Pterodactyl v1 installation to native Hydrodactyl installation
 ---
 
 ## Migrating from Pterodactyl (Native → Native)
+
+<Callout type="warn" title="Pterodactyl v1 only">
+  These guides only support migrating from **Pterodactyl Panel v1** (`1.x`) to Hydrodactyl.
+  **Pterodactyl v2 is not supported**: migrating a v2 panel to Hydrodactyl will not work. Migrating from
+  Pelican or any other panel is not supported either.
+</Callout>
 
 <Callout type='error'>
 Once you switch to Hydrodactyl, switching back to Pterodactyl is not supported and may cause errors as Hydrodactyl modifies the Pterodactyl Database Schema. Provided below is how you can make a backup of your Panel Database if you need to switch back. It is also recommended that you make a backup of the Pterodactyl folder aswell if anything goes wrong during migration. (Replace ``panel`` with the database name you use)

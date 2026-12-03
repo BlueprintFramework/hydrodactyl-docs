@@ -1,0 +1,55 @@
+---
+title: Translations
+description: Pull the latest panel translations from Tolgee and configure the connection.
+---
+
+Hydrodactyl's translations are managed on [Tolgee](https://tolgee.io). Releases ship with English only; every other language is downloaded into the panel from Tolgee, straight from the admin area. No Tolgee account or API key is needed.
+
+## Pulling translations
+
+1. Open **Admin → Settings → Translations**.
+2. Click **Pull latest translations**.
+
+The panel downloads every published language, including English, and shows the result for each one:
+
+| Status | Meaning |
+|--------|---------|
+| **Updated** | New or changed translations were saved. |
+| **Up to date** | Nothing changed since the last pull. |
+| **Not published** | Tolgee has no published translations for this language yet. |
+| **Failed** | The language could not be downloaded or saved. Hover over it to see why. |
+
+New languages appear in the language selectors after a page reload; no rebuild or restart is needed.
+
+<Callout type="warn">
+Pulled translations are saved to `resources/lang` inside the panel. On Docker installs that folder is not a volume, so recreating the container (for example when [updating](/docs/hydrodactyl/updating)) removes them. Pull again after every update.
+</Callout>
+
+If a language fails with a message about `resources/lang` not being writable, make sure the web server user owns that folder (on native installs, usually `www-data`).
+
+## Tolgee connection
+
+The **Tolgee connection** form on the same page controls where translations come from. Every field is optional; leave it empty to use the default.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Tolgee Url** | `https://app.tolgee.io` | The Tolgee server. Only change it for a self-hosted Tolgee. |
+| **Tolgee API key** | - | Lets the panel ask Tolgee which languages exist (see below). |
+| **Project ID** | - | Only needed with a personal access token. |
+| **Request timeout** | `15` | Seconds to wait for Tolgee, from 1 to 120. |
+| **Content Delivery URL** | Hydrodactyl's public CDN | Where translations are downloaded from. Must use HTTPS. |
+
+### Why add an API key?
+
+Translations are downloaded from a public Content Delivery URL, which has no list of the languages it publishes. Without a key, the panel pulls a built-in list of languages (plus any language already installed). With a key, it asks the Tolgee API for the project's languages first, so a language added on Tolgee is picked up automatically. The key is only used for that question; the translations themselves still come from the public URL.
+
+You can use either:
+
+- a **project API key** (`tgpak_...`), which already belongs to its project, or
+- a **personal access token** (`tgpat_...`) together with a **Project ID**.
+
+The key is stored encrypted and is never shown again after saving; leave the field empty to keep it, or click **Remove key**. Use **Test key** to check a key (and the URL and project ID typed next to it) without saving anything. A key Tolgee rejects is never saved.
+
+### Settings from `.env`
+
+Each setting can also be set in the panel's `.env` file, which takes priority over the admin area. A setting that comes from `.env` is shown read-only on the page with the name of its variable; change or remove it in `.env` instead. See [Environment Variables](/docs/hydrodactyl/config/envs#translations) for the full list.

@@ -1,0 +1,43 @@
+---
+title: OVHcloud Subdomains
+description: Configure OVHcloud as a DNS provider for Hydrodactyl subdomains.
+---
+
+<Callout type="info">
+  This guide is a work in progress. If you run into something it doesn't cover, ask in the
+  [Hydrodactyl Discord](https://discord.gg/sK686yHdaK).
+</Callout>
+
+## What You Need
+
+- A domain whose DNS is hosted on [OVHcloud](https://www.ovhcloud.com)
+- A Hydrodactyl panel admin account
+- A node and allocation setup that can publish a public address (see [Subdomain Guides](/docs/hydrodactyl/subdomains#allocation-aliases-and-public-dns))
+- A supported egg feature such as `subdomain_minecraft`
+
+## Get Your Credentials
+
+1. Open the token creation page for your region (for Europe, `https://eu.api.ovh.com/createToken/`).
+1. Grant `GET /domain/zone` and `GET`, `POST`, `PUT`, `DELETE` on `/domain/zone/*`.
+1. Copy the application key, application secret and consumer key.
+
+## Create The Domain In Hydrodactyl
+
+1. Open **Admin -> Settings -> Domains**.
+1. Select **Create Domain**.
+1. Set **Domain Name** to your domain, for example `example.com`, and **DNS Provider** to `OVHCloud`.
+1. Fill in the provider fields:
+
+   | Field | Required | Description |
+   |-------|:--------:|-------------|
+   | **API endpoint** | No | The region your account belongs to: OVHcloud Europe (default), Canada or US. |
+   | **Application key** | Yes | From your OVHcloud API credentials. |
+   | **Application secret** | Yes | Shown when the API credentials are created. |
+   | **Consumer key** | Yes | Needs `GET` on `/domain/zone` and `GET`, `POST`, `PUT`, `DELETE` on `/domain/zone/*`. |
+
+1. Click **Test Connection**, then save the domain.
+1. Mark the domain as **Active**, and as **Default** if new supported servers should get a subdomain automatically.
+
+## Troubleshooting
+
+_Coming soon._

@@ -1,0 +1,63 @@
+---
+title: Minecraft Plugin & Mod Installer
+description: Browse and install Minecraft plugins and mods from Modrinth, Hangar and SpigotMC straight onto a server.
+---
+
+Minecraft servers get an **Installer** page in the server sidebar. From there, users search for plugins and mods and install them with one click: the node downloads the file and places it in the right folder, `plugins/` or `mods/`. No uploading or manual downloads needed.
+
+## Sources
+
+| Source | Plugins | Mods |
+|--------|:-------:|:----:|
+| [Modrinth](https://modrinth.com) | ✓ | ✓ |
+| [Hangar](https://hangar.papermc.io) (PaperMC) | ✓ | |
+| [SpigotMC](https://www.spigotmc.org) (through [Spiget](https://spiget.org)) | ✓ | |
+
+By default, searches cover **All Providers** that serve the current tab, merged and sorted by downloads. Users can also pick a single source. If one source is down, results from the others still show.
+
+## Enabling it for a server
+
+The Installer is driven by [egg features](/docs/hydrodactyl/config/egg-features). It shows up for any server whose egg has at least one feature starting with `mod/` or `plugin/`:
+
+- `mod/<loader>` adds a **Mods** tab, installing into `mods/`.
+- `plugin/<platform>` adds a **Plugins** tab, installing into `plugins/`.
+
+The part after the slash tells the Installer which loader or platform to search for, for example:
+
+| Feature | Server type |
+|---------|-------------|
+| `mod/fabric`, `mod/forge`, `mod/neoforge`, `mod/quilt` | Modded servers |
+| `plugin/paper`, `plugin/purpur`, `plugin/spigot` | Plugin servers |
+| `plugin/velocity`, `plugin/waterfall`, `plugin/bungeecord` | Proxies |
+
+Loader names follow Modrinth's loader list, so any loader Modrinth knows works, and new Modrinth loaders work without a panel update. An egg can list several features, for example both `mod/fabric` and `plugin/paper` for a hybrid server.
+
+The Minecraft eggs that ship with Hydrodactyl already include the right features. For your own eggs, add the features to the egg; see [Egg Features](/docs/hydrodactyl/config/egg-features).
+
+### Minecraft version
+
+The Installer filters results by Minecraft version. It preselects the server's version from its startup variables, checking `<LOADER>_VERSION` (for example `PAPER_VERSION`), `MINECRAFT_VERSION`, `VANILLA_VERSION` and `MC_VERSION`; a value of `latest` selects the newest release. Users can change the version from the version picker.
+
+## Using the Installer
+
+1. Open the server and go to **Installer**.
+2. Pick the **Plugins** or **Mods** tab, then search. Filter by source, loader and Minecraft version as needed.
+3. Open a result, choose a version and click **Install**.
+4. Restart the server to load the new plugin or mod.
+
+The **Installed** list shows what was installed through the Installer, with its version. Removing an entry there also deletes the file from the server. To switch to another version, or reinstall the same one, click **Manage** on the result and pick the version. Files added another way (uploaded, or pulled through the file manager) are not listed.
+
+## Permissions
+
+Using the Installer requires the **`mod.download`** subuser permission ("Allows a user to download mods to the server"). Server owners and admins always have access.
+
+## Requirements and limits
+
+- The node downloads each file itself, so it needs outbound internet access, and remote downloads must be allowed on the node (the same feature as pulling a file from a URL in the file manager).
+- Downloads must use HTTPS and may never point at a private or internal address; Modrinth downloads must also come from Modrinth's own download hosts. The panel checks this before the link reaches the node.
+- Plugins only published on an external website (common on SpigotMC, where a resource links to another site instead of a `.jar` file) can't be installed automatically. Download those by hand.
+- Searches go through the panel, which caches results for a short time (2 minutes by default). Searches are limited to 30 requests per minute per user.
+
+## Configuration
+
+Each source can be turned off, and the timeouts tuned, with environment variables. See [Environment Variables](/docs/hydrodactyl/config/envs#plugin--mod-installer).

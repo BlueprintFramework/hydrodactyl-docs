@@ -1,0 +1,40 @@
+---
+title: Bunny.net Subdomains
+description: Configure Bunny.net as a DNS provider for Hydrodactyl subdomains.
+---
+
+<Callout type="info">
+  This guide is a work in progress. If you run into something it doesn't cover, ask in the
+  [Hydrodactyl Discord](https://discord.gg/sK686yHdaK).
+</Callout>
+
+## What You Need
+
+- A domain whose DNS is hosted on [Bunny.net](https://bunny.net)
+- A Hydrodactyl panel admin account
+- A node and allocation setup that can publish a public address (see [Subdomain Guides](/docs/hydrodactyl/subdomains#allocation-aliases-and-public-dns))
+- A supported egg feature such as `subdomain_minecraft`
+
+## Get Your Credentials
+
+1. Find the Account API Key in the Bunny.net dashboard under your account settings.
+1. Open the domain under **DNS** and copy its numeric **Zone ID**.
+
+## Create The Domain In Hydrodactyl
+
+1. Open **Admin -> Settings -> Domains**.
+1. Select **Create Domain**.
+1. Set **Domain Name** to your domain, for example `example.com`, and **DNS Provider** to `Bunny.net`.
+1. Fill in the provider fields:
+
+   | Field | Required | Description |
+   |-------|:--------:|-------------|
+   | **API key** | Yes | Your Bunny.net **Account API Key** (not a storage or stream key). |
+   | **Zone ID** | Yes | The numeric ID of the domain's DNS zone in Bunny.net. |
+
+1. Click **Test Connection**, then save the domain.
+1. Mark the domain as **Active**, and as **Default** if new supported servers should get a subdomain automatically.
+
+## Troubleshooting
+
+_Coming soon._

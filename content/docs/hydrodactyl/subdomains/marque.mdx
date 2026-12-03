@@ -1,0 +1,54 @@
+---
+title: Marque Subdomains
+description: Configure Marque (AT Protocol DNS) as a DNS provider for Hydrodactyl subdomains.
+---
+
+<Callout type="info">
+  This guide is a work in progress. If you run into something it doesn't cover, ask in the
+  [Hydrodactyl Discord](https://discord.gg/sK686yHdaK).
+</Callout>
+
+Marque keeps a domain's DNS records in an AT Protocol (Bluesky) account's repository. Hydrodactyl writes subdomain records there on behalf of the account that owns the domain.
+
+## What You Need
+
+- A domain managed with Marque, owned by an AT Protocol account
+- A Hydrodactyl panel admin account
+- A node and allocation setup that can publish a public address (see [Subdomain Guides](/docs/hydrodactyl/subdomains#allocation-aliases-and-public-dns))
+- A supported egg feature such as `subdomain_minecraft`
+
+## Choose How To Sign In
+
+Hydrodactyl can reach the account in two ways. Use one of them.
+
+### Option 1: Connect The Account (Recommended)
+
+1. Open **Admin -> Settings -> Domains** and select **Create Domain**.
+1. Set **DNS Provider** to `Marque`.
+1. Connect the AT Protocol account that owns the domain. You are sent to the account's server to approve access, then back to the panel.
+1. Pick the connected account under **AT Protocol account**.
+
+<Callout type="warn">
+  Connecting needs the panel to be reachable from the internet over its public `APP_URL`, because the account's server fetches the panel's OAuth client details.
+</Callout>
+
+### Option 2: App Password
+
+1. In the account's settings (for Bluesky: **Settings -> Privacy and security -> App passwords**), create an app password for the panel. Never use the account's main password.
+1. Fill in the provider fields:
+
+   | Field | Required | Description |
+   |-------|:--------:|-------------|
+   | **Handle or DID** | Yes | The handle (e.g. `alice.bsky.social`) or DID of the account that owns the domain. |
+   | **App password** | Yes | The app password created above. |
+   | **PDS URL** | No | The account's PDS. Leave empty to discover it automatically. |
+
+## Create The Domain
+
+1. Set **Domain Name** to your domain, for example `example.com`.
+1. Click **Test Connection**, then save the domain.
+1. Mark the domain as **Active**, and as **Default** if new supported servers should get a subdomain automatically.
+
+## Troubleshooting
+
+_Coming soon._

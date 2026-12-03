@@ -1,0 +1,43 @@
+---
+title: Amazon Route 53 Subdomains
+description: Configure Amazon Route 53 as a DNS provider for Hydrodactyl subdomains.
+---
+
+<Callout type="info">
+  This guide is a work in progress. If you run into something it doesn't cover, ask in the
+  [Hydrodactyl Discord](https://discord.gg/sK686yHdaK).
+</Callout>
+
+## What You Need
+
+- A domain whose DNS is hosted on [Amazon Route 53](https://aws.amazon.com/route53/)
+- A Hydrodactyl panel admin account
+- A node and allocation setup that can publish a public address (see [Subdomain Guides](/docs/hydrodactyl/subdomains#allocation-aliases-and-public-dns))
+- A supported egg feature such as `subdomain_minecraft`
+
+## Get Your Credentials
+
+1. Create an IAM user (or role credentials) with permission to list and change record sets in the hosted zone.
+1. Create an access key for it and copy both the key ID and the secret.
+1. Copy the **Hosted zone ID** from **Route 53 → Hosted zones**.
+
+## Create The Domain In Hydrodactyl
+
+1. Open **Admin -> Settings -> Domains**.
+1. Select **Create Domain**.
+1. Set **Domain Name** to your domain, for example `example.com`, and **DNS Provider** to `Route53`.
+1. Fill in the provider fields:
+
+   | Field | Required | Description |
+   |-------|:--------:|-------------|
+   | **Access key ID** | Yes | Access key of an IAM user allowed to manage the hosted zone. |
+   | **Secret access key** | Yes | The secret shown when the access key is created. |
+   | **Hosted zone ID** | Yes | The ID of the domain's hosted zone, e.g. `Z0123456789ABCDEFGHIJ`. |
+   | **Region** | No | AWS region for the API client. Defaults to `us-east-1`. |
+
+1. Click **Test Connection**, then save the domain.
+1. Mark the domain as **Active**, and as **Default** if new supported servers should get a subdomain automatically.
+
+## Troubleshooting
+
+_Coming soon._

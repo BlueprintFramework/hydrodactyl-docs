@@ -331,6 +331,32 @@ description: Hydrodactyl Environment Variables
 |----------|------|-------------|---------|
 | `VIEW_COMPILED_PATH` | `string` | Path for compiled Blade templates. | `storage/framework/views` |
 
+## Plugin & Mod Installer
+
+Settings for the [Minecraft Plugin & Mod Installer](/docs/hydrodactyl/config/minecraft-installer).
+
+| Variable | Type | Description | Default |
+|----------|------|-------------|---------|
+| `MARKETPLACE_MODRINTH_ENABLED` | `boolean` | Enables Modrinth. Modrinth is the only source for mods and also provides the Minecraft version and loader lists, so turning it off removes mod support. | `true` |
+| `MARKETPLACE_HANGAR_ENABLED` | `boolean` | Enables Hangar (PaperMC plugins). | `true` |
+| `MARKETPLACE_SPIGET_ENABLED` | `boolean` | Enables SpigotMC plugins through Spiget. | `true` |
+| `MARKETPLACE_TIMEOUT` | `integer` (seconds) | How long to wait for a source to answer. | `15` |
+| `MARKETPLACE_CACHE_TTL` | `integer` (seconds) | How long search results are cached. | `120` |
+
+## Translations
+
+Settings for pulling translations from [Tolgee](/docs/hydrodactyl/config/translations). Each one can also be set under **Admin → Settings → Translations**; a value set here takes priority and is shown read-only there.
+
+| Variable | Type | Description | Default |
+|----------|------|-------------|---------|
+| `TRANSLATIONS_CDN_URL` | `url` | Public Tolgee Content Delivery URL translations are downloaded from. Must use HTTPS. | Hydrodactyl's public CDN |
+| `TRANSLATIONS_CDN_LANGUAGES` | `string` | Comma-separated languages to pull when no Tolgee API key is set. | `ca-ES,de-DE,en-US,es-ES,la-VA,nl-NL,pt-BR,ru-RU` |
+| `TRANSLATIONS_CDN_TIMEOUT` | `integer` (seconds) | How long to wait for Tolgee, from 1 to 120. | `15` |
+| `TOLGEE_API_KEY` | `string` | Tolgee project API key (`tgpak_...`) or personal access token (`tgpat_...`). Used to list the project's languages, and by `bin/pullTranslations.sh`. | - |
+| `TOLGEE_API_URL` | `url` | Tolgee server, for a self-hosted Tolgee. | `https://app.tolgee.io` |
+| `TOLGEE_PROJECT_ID` | `string` | Tolgee project ID. Only needed with a personal access token. | - |
+| `TOLGEE_MESSAGE_FORMAT` | `string` | Placeholder format requested by `bin/pullTranslations.sh` (e.g. `I18NEXT`). Not used by the panel. | - |
+
 ## Third-Party Services
 
 | Variable | Type | Description | Default |

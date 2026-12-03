@@ -1,0 +1,40 @@
+---
+title: Infomaniak Subdomains
+description: Configure Infomaniak as a DNS provider for Hydrodactyl subdomains.
+---
+
+<Callout type="info">
+  This guide is a work in progress. If you run into something it doesn't cover, ask in the
+  [Hydrodactyl Discord](https://discord.gg/sK686yHdaK).
+</Callout>
+
+## What You Need
+
+- A domain whose DNS is hosted on [Infomaniak](https://www.infomaniak.com)
+- A Hydrodactyl panel admin account
+- A node and allocation setup that can publish a public address (see [Subdomain Guides](/docs/hydrodactyl/subdomains#allocation-aliases-and-public-dns))
+- A supported egg feature such as `subdomain_minecraft`
+
+## Get Your Credentials
+
+1. Open the Infomaniak Manager and go to **API tokens**.
+1. Create a token with the domain/DNS scope and copy it.
+
+## Create The Domain In Hydrodactyl
+
+1. Open **Admin -> Settings -> Domains**.
+1. Select **Create Domain**.
+1. Set **Domain Name** to your domain, for example `example.com`, and **DNS Provider** to `Infomaniak`.
+1. Fill in the provider fields:
+
+   | Field | Required | Description |
+   |-------|:--------:|-------------|
+   | **API token** | Yes | An Infomaniak API token with access to your domains and DNS zones. |
+   | **Zone** | No | The DNS zone to use. Detected from the domain name when left empty. |
+
+1. Click **Test Connection**, then save the domain.
+1. Mark the domain as **Active**, and as **Default** if new supported servers should get a subdomain automatically.
+
+## Troubleshooting
+
+_Coming soon._
